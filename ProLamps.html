@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DARK ACCESS</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:monospace;
+}
+
+body{
+  background:black;
+  color:#00ff66;
+  overflow:hidden;
+}
+
+/* ================= WELCOME ================= */
+
+#welcome{
+
+  position:fixed;
+
+  width:100%;
+  height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+
+  background:black;
+
+  z-index:99999;
+}
+
+#welcome h1{
+
+  font-size:60px;
+
+  text-shadow:0 0 20px #00ff66;
+
+  animation:
+  blink 1s infinite,
+  zoom 5s linear forwards;
+}
+
+#welcome p{
+
+  margin-top:20px;
+
+  color:#00aa44;
+
+  letter-spacing:4px;
+}
+
+@keyframes zoom{
+
+  from{
+    transform:scale(1);
+  }
+
+  to{
+    transform:scale(1.4);
+  }
+}
+
+@keyframes blink{
+
+  50%{
+    opacity:0.5;
+  }
+}
+
+/* ================= MAIN ================= */
+
+#main{
+  display:none;
+}
+
+.background{
+
+  position:fixed;
+
+  width:100%;
+  height:100%;
+
+  background:
+  radial-gradient(circle at center,
+  rgba(0,255,100,0.08),
+  black 70%);
+
+  z-index:-2;
+}
+
+.scanline{
+
+  position:fixed;
+
+  width:100%;
+  height:100%;
+
+  background:
+  repeating-linear-gradient(
+  to bottom,
+  rgba(255,255,255,0.03),
+  rgba(255,255,255,0.03) 1px,
+  transparent 1px,
+  transparent 4px
+  );
+
+  z-index:-1;
+
+  pointer-events:none;
+}
+
+.container{
+
+  padding:18px;
+
+  height:100vh;
+
+  overflow-y:auto;
+}
+
+.title{
+
+  text-align:center;
+
+  margin-bottom:15px;
+
+  font-size:30px;
+
+  text-shadow:0 0 15px #00ff66;
+
+  animation:flicker 1s infinite alternate;
+}
+
+@keyframes flicker{
+
+  from{
+    opacity:0.7;
+  }
+
+  to{
+    opacity:1;
+  }
+}
+
+.info{
+
+  text-align:center;
+
+  margin-bottom:20px;
+
+  color:#00cc55;
+
+  font-size:13px;
+}
+
+.terminal{
+
+  border:1px solid #00ff66;
+
+  border-radius:10px;
+
+  padding:15px;
+
+  min-height:300px;
+
+  background:
+  rgba(0,255,100,0.05);
+
+  overflow-y:auto;
+
+  box-shadow:
+  0 0 20px rgba(0,255,100,0.15);
+}
+
+.line{
+
+  margin:7px 0;
+
+  animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+
+  from{
+    opacity:0.6;
+  }
+
+  to{
+    opacity:1;
+  }
+}
+
+.progress-box{
+
+  width:100%;
+
+  height:24px;
+
+  border:1px solid #00ff66;
+
+  border-radius:10px;
+
+  margin-top:20px;
+
+  overflow:hidden;
+}
+
+.progress{
+
+  width:0%;
+
+  height:100%;
+
+  background:#00ff66;
+
+  transition:0.5s;
+
+  box-shadow:0 0 15px #00ff66;
+}
+
+.status{
+
+  text-align:center;
+
+  margin-top:15px;
+
+  font-size:18px;
+}
+
+.stats{
+
+  margin-top:20px;
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:10px;
+}
+
+.card{
+
+  border:1px solid #00ff66;
+
+  border-radius:10px;
+
+  padding:12px;
+
+  background:
+  rgba(0,255,100,0.05);
+
+  text-align:center;
+}
+
+.card h3{
+
+  margin-top:8px;
+}
+
+.warning{
+
+  display:none;
+
+  margin-top:20px;
+
+  text-align:center;
+
+  color:red;
+
+  font-size:20px;
+
+  animation:blink 0.7s infinite;
+}
+
+#dangerPopup{
+
+  position:fixed;
+
+  top:30px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  background:red;
+
+  color:white;
+
+  padding:15px 30px;
+
+  border-radius:12px;
+
+  font-size:20px;
+
+  font-weight:bold;
+
+  display:none;
+
+  box-shadow:0 0 30px red;
+
+  animation:popupShake 0.2s infinite;
+}
+
+@keyframes popupShake{
+
+  0%{
+    transform:translateX(-50%) translateY(0);
+  }
+
+  50%{
+    transform:translateX(-49%) translateY(2px);
+  }
+
+  100%{
+    transform:translateX(-51%) translateY(-2px);
+  }
+}
+
+.face-scan{
+
+  position:fixed;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%);
+
+  width:220px;
+  height:220px;
+
+  border:3px solid red;
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  color:red;
+
+  font-size:20px;
+
+  box-shadow:0 0 30px red;
+
+  animation:pulse 0.5s infinite;
+}
+
+@keyframes pulse{
+
+  50%{
+    transform:translate(-50%,-50%) scale(1.05);
+  }
+}
+
+.red{
+
+  animation:redflash 0.2s infinite;
+}
+
+@keyframes redflash{
+
+  50%{
+    background:#200;
+  }
+}
+
+.glitch{
+
+  animation:glitch 0.1s infinite;
+}
+
+@keyframes glitch{
+
+  0%{
+    transform:translate(2px,0);
+  }
+
+  50%{
+    transform:translate(-2px,2px);
+  }
+
+  100%{
+    transform:translate(0,0);
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= WELCOME ================= -->
+
+<div id="welcome">
+
+<h1>GOODBYE</h1>
+
+<p>INITIALIZING SYSTEM...</p>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div id="main">
+
+<div class="background"></div>
+<div class="scanline"></div>
+
+<div class="container">
+
+<div class="title">
+☠ DARK ACCESS ☠
+</div>
+
+<div class="info">
+TARGET : MOBILE DEVICE <br>
+STATUS : CONNECTING...
+</div>
+
+<div class="terminal" id="terminal"></div>
+
+<div class="progress-box">
+<div class="progress" id="progress"></div>
+</div>
+
+<div class="status" id="status">
+Initializing...
+</div>
+
+<div class="stats">
+
+<div class="card">
+CPU
+<h3 id="cpu">0%</h3>
+</div>
+
+<div class="card">
+DATA
+<h3 id="data">0 GB</h3>
+</div>
+
+<div class="card">
+IP
+<h3 id="ip">...</h3>
+</div>
+
+<div class="card">
+PING
+<h3 id="ping">0 ms</h3>
+</div>
+
+<div class="card">
+ACCESS
+<h3 id="level">LOW</h3>
+</div>
+
+<div class="card">
+CAMERA
+<h3 id="camera">OFF</h3>
+</div>
+
+</div>
+
+<div class="warning" id="warning">
+⚠ DEVICE COMPROMISED ⚠
+</div>
+
+</div>
+</div>
+
+<!-- EXTRA -->
+
+<div id="dangerPopup">
+SECURITY BREACH DETECTED
+</div>
+
+<div class="face-scan" id="faceScan">
+SCANNING FACE...
+</div>
+
+<script>
+
+const terminal =
+document.getElementById("terminal");
+
+const progress =
+document.getElementById("progress");
+
+const statusText =
+document.getElementById("status");
+
+const warning =
+document.getElementById("warning");
+
+let persen = 0;
+
+const logs = [
+
+"Connecting to dark server...",
+"Injecting exploit...",
+"Decrypting passwords...",
+"Tracking device...",
+"Accessing camera...",
+"Uploading malware...",
+"Extracting files...",
+"Root access granted..."
+
+];
+
+/* ================= START ================= */
+
+setTimeout(()=>{
+
+document.getElementById("welcome")
+.style.display = "none";
+
+document.getElementById("main")
+.style.display = "block";
+
+startHack();
+
+},5000);
+
+/* ================= FUNCTIONS ================= */
+
+function addLine(text){
+
+const div =
+document.createElement("div");
+
+div.classList.add("line");
+
+div.innerHTML =
+"> " + text;
+
+terminal.appendChild(div);
+
+terminal.scrollTop =
+terminal.scrollHeight;
+}
+
+function randomIP(){
+
+return Math.floor(Math.random()*255)+"."+
+       Math.floor(Math.random()*255)+"."+
+       Math.floor(Math.random()*255)+"."+
+       Math.floor(Math.random()*255);
+}
+
+function screenGlitch(){
+
+if(Math.random() > 0.7){
+
+document.body.classList.add("glitch");
+
+setTimeout(()=>{
+
+document.body.classList.remove("glitch");
+
+},300);
+}
+}
+
+function startHack(){
+
+setInterval(()=>{
+
+if(persen < 100){
+
+let tambah =
+Math.floor(Math.random()*15)+5;
+
+persen += tambah;
+
+if(persen > 100){
+persen = 100;
+}
+
+progress.style.width =
+persen + "%";
+
+statusText.innerHTML =
+"SYSTEM PROCESS : " +
+persen +
+"%";
+
+document.getElementById("cpu")
+.innerText =
+Math.floor(Math.random()*100)+"%";
+
+document.getElementById("data")
+.innerText =
+Math.floor(Math.random()*999)+" GB";
+
+document.getElementById("ip")
+.innerText =
+randomIP();
+
+document.getElementById("ping")
+.innerText =
+Math.floor(Math.random()*999)+" ms";
+
+if(persen > 50){
+
+document.getElementById("level")
+.innerText = "HIGH";
+}
+
+if(persen > 80){
+
+document.getElementById("level")
+.innerText = "ROOT";
+
+document.getElementById("camera")
+.innerText = "ON";
+
+document.body.classList.add("red");
+}
+
+addLine(
+logs[
+Math.floor(Math.random()*logs.length)
+]);
+
+screenGlitch();
+
+}else{
+
+warning.style.display =
+"block";
+
+addLine(
+"☠ SYSTEM BREACHED ☠"
+);
+
+selfDestruct();
+
+clearInterval();
+}
+
+},1000);
+
+activateFaceScan();
+
+popupEffect();
+}
+
+function activateFaceScan(){
+
+setTimeout(()=>{
+
+document.getElementById("faceScan")
+.style.display = "flex";
+
+addLine(
+"FACE DETECTED"
+);
+
+navigator.vibrate?.([200,100,200]);
+
+setTimeout(()=>{
+
+document.getElementById("faceScan")
+.style.display = "none";
+
+},4000);
+
+},10000);
+}
+
+function popupEffect(){
+
+setTimeout(()=>{
+
+document.getElementById("dangerPopup")
+.style.display = "block";
+
+addLine(
+"CRITICAL SECURITY FAILURE"
+);
+
+},7000);
+}
+
+function selfDestruct(){
+
+let count = 10;
+
+const timer =
+setInterval(()=>{
+
+addLine(
+"SELF DELETE IN : " +
+count
+);
+
+count--;
+
+if(count < 0){
+
+clearInterval(timer);
+
+addLine(
+"SELF DELETE COMPLETED"
+);
+
+setTimeout(()=>{
+
+window.location.href =
+"https://google.com";
+
+},1500);
+
+}
+
+},1000);
+}
+
+</script>
+
+</body>
+</html>
